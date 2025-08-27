@@ -1,12 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create Mini App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FarGuesser Lite - A fast-paced guessing game for Farcaster. Identify landmarks, cities, and memes in 30 seconds!">
+    <meta name="theme-color" content="#4f46e5">
+    <title>FarGuesser Lite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="game.js" as="script">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header" role="banner">
+            <h1 class="game-title">FarGuesser Lite</h1>
+            <div class="game-stats" aria-live="polite">
+                <div class="score-display" aria-label="Current score">
+                    <span class="score-label">Score:</span>
+                    <span class="score-value" id="current-score">0</span>
+                </div>
+                <div class="round-display" aria-label="Current round">
+                    <span class="round-label">Round:</span>
+                    <span class="round-value" id="current-round">1</span>
+                    <span class="round-total">/ 5</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main" role="main">
+            <!-- Game Start Screen -->
+            <section class="game-screen start-screen" id="start-screen" aria-labelledby="start-title">
+                <h2 id="start-title" class="screen-title">Welcome to FarGuesser Lite!</h2>
+                <p class="game-instructions">
+                    Identify landmarks, cities, and memes in 30 seconds.<br>
+                    Get ready for 5 rounds of fast-paced fun!
+                </p>
+                <button class="btn btn-primary start-btn" id="start-game-btn" aria-describedby="start-instructions">
+                    Start Game
+                </button>
+                <div id="start-instructions" class="sr-only">
+                    Press to begin the 5-round guessing game
+                </div>
+            </section>
+
+            <!-- Game Play Screen -->
+            <section class="game-screen play-screen hidden" id="play-screen" aria-labelledby="question-title">
+                <div class="timer-container" role="timer" aria-live="assertive">
+                    <div class="timer-display" aria-label="Time remaining">
+                        <span class="timer-value" id="timer-value">30</span>
+                        <span class="timer-label">seconds</span>
+                    </div>
+                    <div class="timer-bar" aria-hidden="true">
+                        <div class="timer-progress" id="timer-progress"></div>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-title" class="question-text">What do you see in this image?</h2>
+                    <div class="image-container" role="img" aria-describedby="question-title">
+                        <img class="question-image" id="question-image" alt="Question image" loading="eager" decoding="async" fetchpriority="high">
+                        <div class="image-loading" id="image-loading" aria-hidden="true">
+                            <div class="loading-spinner"></div>
+                            <span class="loading-text">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answers-container" role="group" aria-labelledby="answers-label">
+                    <h3 id="answers-label" class="sr-only">Answer options</h3>
+                    <button class="answer-btn" id="answer-0" data-answer="0" aria-describedby="answer-hint">
+                        <span class="answer-letter">A</span>
+                        <span class="answer-text" id="answer-text-0">Answer Option A</span>
+                    </button>
+                    <button class="answer-btn" id="answer-1" data-answer="1" aria-describedby="answer-hint">
+                        <span class="answer-letter">B</span>
+                        <span class="answer-text" id="answer-text-1">Answer Option B</span>
+                    </button>
+                    <button class="answer-btn" id="answer-2" data-answer="2" aria-describedby="answer-hint">
+                        <span class="answer-letter">C</span>
+                        <span class="answer-text" id="answer-text-2">Answer Option C</span>
+                    </button>
+                    <button class="answer-btn" id="answer-3" data-answer="3" aria-describedby="answer-hint">
+                        <span class="answer-letter">D</span>
+                        <span class="answer-text" id="answer-text-3">Answer Option D</span>
+                    </button>
+                    <div id="answer-hint" class="sr-only">
+                        Use number keys 1-4 or click to select your answer
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game End Screen -->
+            <section class="game-screen end-screen hidden" id="end-screen" aria-labelledby="end-title">
+                <h2 id="end-title" class="screen-title">Game Complete!</h2>
+                <div class="final-score-container" aria-live="polite">
+                    <div class="final-score">
+                        <span class="final-score-label">Your Score:</span>
+                        <span class="final-score-value" id="final-score">0</span>
+                        <span class="final-score-total">/ 5</span>
+                    </div>
+                    <div class="high-score" id="high-score-container">
+                        <span class="high-score-label">High Score:</span>
+                        <span class="high-score-value" id="high-score">0</span>
+                    </div>
+                    <div class="score-message" id="score-message" aria-live="polite">
+                        Well played!
+                    </div>
+                </div>
+                <div class="end-actions">
+                    <button class="btn btn-primary play-again-btn" id="play-again-btn">
+                        Play Again
+                    </button>
+                    <button class="btn btn-secondary mint-btn hidden" id="mint-btn" disabled aria-describedby="mint-description">
+                        Mint Proof of Score
+                    </button>
+                    <div id="mint-description" class="sr-only">
+                        Mint an NFT proof of your high score (coming soon)
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="game-footer" role="contentinfo">
+            <p class="footer-text">
+                Built for <a href="https://farcaster.xyz" target="_blank" rel="noopener noreferrer">Farcaster</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Skip to main content link for accessibility -->
+    <a href="#game-main" class="skip-link">Skip to main content</a>
+
+    <!-- Scripts -->
+    <script src="game.js" defer></script>
+</body>
 </html>
