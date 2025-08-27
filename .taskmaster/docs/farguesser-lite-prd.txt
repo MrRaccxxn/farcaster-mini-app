@@ -1,0 +1,176 @@
+<context>
+# Overview  
+FarGuesser Lite is a fast-paced, engaging mini app game designed for the Farcaster ecosystem. The app presents users with visual challenges where they must identify landmarks, cities, or memes from multiple-choice options within a 30-second time limit. This gamified experience leverages the social nature of Farcaster to create shareable moments and encourage repeat engagement through score tracking and competitive elements.
+
+The app solves the need for quick, entertaining content within the Farcaster feed while providing a lightweight gaming experience that doesn't require complex setup or lengthy time commitments. It's designed for casual users who want bite-sized entertainment and competitive players who enjoy challenging their knowledge and improving their scores.
+
+# Core Features  
+## Image Challenge System
+- Displays random images from a curated pool of 20-30 landmarks, cities, and memes
+- Each image paired with 4 multiple-choice answers with only one correct option
+- Images are optimized for mobile viewing and quick recognition
+- Ensures variety by preventing immediate repeats within the same game session
+
+## Timed Gameplay Mechanics
+- 30-second countdown timer for each question creates urgency and excitement
+- Visual timer indicator shows remaining time clearly
+- Automatic progression to next question when time expires
+- Immediate feedback system showing ✅ for correct answers and ❌ for incorrect ones
+
+## Score Tracking & Progress
+- Real-time score display during gameplay (+1 point per correct answer)
+- Local high score persistence using localStorage for competitive replay value
+- End-game summary showing current score vs. personal best
+- Clean, motivating score presentation to encourage improvement
+
+## Game Flow Management
+- Fixed 5-round game sessions for consistent, predictable play time
+- Smooth transitions between questions with loading states
+- "Play Again" functionality for immediate restart without navigation
+- Session state management to handle interruptions gracefully
+</context>
+
+<PRD>
+# Technical Architecture  
+## System Components
+- **Frontend Framework**: Vanilla HTML/CSS/JavaScript for maximum performance and minimal bundle size
+- **Farcaster Integration**: Farcaster Mini App SDK for seamless embedding within Farcaster clients
+- **Data Layer**: Static JSON configuration file containing image URLs, questions, and answer sets
+- **State Management**: Pure JavaScript state management for game flow, scoring, and timer functionality
+- **Storage**: Browser localStorage for persistent high score tracking
+
+## Data Models
+```javascript
+// Image Question Object
+{
+  id: string,
+  imageUrl: string,
+  question: string,
+  answers: [string, string, string, string],
+  correctIndex: number,
+  category: 'landmark' | 'city' | 'meme'
+}
+
+// Game State Object
+{
+  currentRound: number,
+  score: number,
+  timeRemaining: number,
+  gameActive: boolean,
+  currentQuestion: ImageQuestion,
+  highScore: number
+}
+```
+
+## APIs and Integrations
+- **Farcaster Mini App SDK**: For frame integration and user context
+- **Local Storage API**: For persistent high score storage
+- **Image Loading**: Preloading strategy for smooth gameplay experience
+- **Future Integration Points**: Mint Proof of Score functionality (stubbed for v1)
+
+## Infrastructure Requirements
+- **Hosting**: Static site hosting (Vercel, Netlify, or similar)
+- **CDN**: Image delivery optimization for fast loading
+- **Mobile Optimization**: Responsive design with mobile-first approach
+- **Performance**: Sub-2-second initial load time target
+
+# Development Roadmap  
+## Phase 1: MVP Core Gameplay (Weeks 1-2)
+- Basic HTML structure with mobile-responsive layout
+- Core game loop: question display → timer → answer selection → feedback → next question
+- Static image pool with 20 hardcoded questions across all categories
+- Basic scoring system with immediate feedback
+- localStorage integration for high score persistence
+- Simple CSS styling with clean, game-focused UI
+
+## Phase 2: Enhanced UX & Polish (Week 3)
+- Smooth animations and transitions between game states
+- Improved visual design with consistent color scheme and typography
+- Loading states and image preloading for seamless experience
+- Enhanced timer visualization with progress indicators
+- Better mobile touch targets and accessibility improvements
+- Error handling for failed image loads or storage issues
+
+## Phase 3: Farcaster Integration (Week 4)
+- Farcaster Mini App SDK implementation
+- Frame-optimized layout and navigation
+- User context integration (optional username display)
+- Testing within Farcaster client environment
+- Performance optimization for embedded context
+
+## Phase 4: Advanced Features (Future)
+- Expanded image pool (50+ questions)
+- Category selection (landmarks only, cities only, etc.)
+- Difficulty levels with varying time limits
+- "Mint Proof of Score" functionality with blockchain integration
+- Social sharing of high scores within Farcaster
+- Leaderboard system with anonymous score comparison
+
+# Logical Dependency Chain
+## Foundation Layer (Must Build First)
+1. **Static HTML Structure**: Create responsive layout that works on mobile devices
+2. **Core JavaScript Game Engine**: Implement question loading, timer, and state management
+3. **Basic CSS Styling**: Ensure readable, accessible interface before adding complexity
+
+## Functional Layer (Build Upon Foundation)
+4. **Image Pool Integration**: Load and display questions from JSON configuration
+5. **Score System**: Implement scoring logic and localStorage persistence
+6. **Game Flow Logic**: Connect all pieces into cohesive 5-round gameplay experience
+
+## Enhancement Layer (Polish & Integration)
+7. **Visual Polish**: Add animations, improved styling, and UX enhancements
+8. **Farcaster SDK Integration**: Embed within Farcaster ecosystem
+9. **Performance Optimization**: Ensure smooth experience across devices
+
+## Future Expansion (Post-MVP)
+10. **Advanced Features**: Category selection, difficulty levels, social features
+11. **Blockchain Integration**: Mint Proof of Score functionality
+
+# Risks and Mitigations  
+## Technical Challenges
+**Risk**: Image loading performance issues affecting game flow
+**Mitigation**: Implement image preloading strategy and fallback handling for failed loads
+
+**Risk**: Timer accuracy issues across different devices/browsers
+**Mitigation**: Use performance.now() for precise timing and test across target devices
+
+**Risk**: localStorage limitations or failures
+**Mitigation**: Implement graceful degradation when storage is unavailable
+
+## MVP Scope Management
+**Risk**: Feature creep leading to delayed launch
+**Mitigation**: Strictly prioritize core 5-round gameplay loop; defer all non-essential features to post-MVP
+
+**Risk**: Farcaster SDK integration complexity
+**Mitigation**: Build standalone version first, then integrate SDK as enhancement layer
+
+## Resource Constraints
+**Risk**: Limited image content affecting replay value
+**Mitigation**: Start with 20 high-quality, diverse questions; expand based on user engagement
+
+**Risk**: Mobile performance on lower-end devices
+**Mitigation**: Optimize images, minimize JavaScript bundle, test on representative devices
+
+# Appendix  
+## Technical Specifications
+- **Target Bundle Size**: <100KB total (HTML + CSS + JS)
+- **Image Specifications**: 400x300px maximum, WebP format preferred, <50KB per image
+- **Browser Support**: Modern mobile browsers (iOS Safari 14+, Chrome Mobile 90+)
+- **Performance Targets**: 
+  - First Contentful Paint: <1.5s
+  - Time to Interactive: <2s
+  - 60fps animations on mid-range mobile devices
+
+## Content Guidelines
+- **Landmark Images**: Recognizable global landmarks with clear, unambiguous correct answers
+- **City Images**: Distinctive skylines or iconic city features
+- **Meme Images**: Popular, widely-recognized internet memes with clear visual cues
+- **Answer Options**: 3 plausible distractors + 1 correct answer per question
+- **Difficulty Balance**: Mix of easy (70%), medium (25%), and challenging (5%) questions
+
+## Future Integration Points
+- **Mint Proof of Score**: NFT minting functionality for high scores
+- **Social Sharing**: Integration with Farcaster's casting functionality
+- **Analytics**: User engagement and performance tracking
+- **Multiplayer**: Real-time competitive gameplay between Farcaster users
+</PRD>
