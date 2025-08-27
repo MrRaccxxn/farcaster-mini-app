@@ -1,0 +1,340 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "totalQuestions": 20,
+    "categories": ["landmark", "city", "meme"],
+    "difficultyDistribution": {
+      "easy": 14,
+      "medium": 5,
+      "challenging": 1
+    },
+    "lastUpdated": "2025-08-27T09:47:00.000Z",
+    "imageSpecs": {
+      "format": "WebP with JPEG fallback",
+      "maxDimensions": "400x300px",
+      "maxFileSize": "50KB"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1549144511-f099e773c147?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Eiffel Tower in Paris at sunset",
+      "question": "Which famous landmark is shown in this image?",
+      "answers": [
+        "Eiffel Tower",
+        "Big Ben",
+        "Statue of Liberty",
+        "Empire State Building"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Eiffel Tower is an iconic iron lattice tower located in Paris, France."
+    },
+    {
+      "id": 2,
+      "category": "city",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "New York City skyline with Empire State Building",
+      "question": "Which city's skyline is featured in this image?",
+      "answers": [
+        "Chicago",
+        "New York City",
+        "Los Angeles",
+        "Miami"
+      ],
+      "correctIndex": 1,
+      "explanation": "The distinctive skyline with the Empire State Building is iconic of New York City."
+    },
+    {
+      "id": 3,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Big Ben clock tower in London",
+      "question": "What is the name of this famous clock tower?",
+      "answers": [
+        "Clock Tower of Pisa",
+        "Big Ben",
+        "Liberty Bell Tower",
+        "Tower Bridge Clock"
+      ],
+      "correctIndex": 1,
+      "explanation": "Big Ben is the nickname for the Great Bell of the clock at the north end of Westminster Palace in London."
+    },
+    {
+      "id": 4,
+      "category": "city",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "London skyline with Thames River and Tower Bridge",
+      "question": "Which city is known for this famous bridge over the Thames?",
+      "answers": [
+        "Dublin",
+        "Edinburgh",
+        "London",
+        "Manchester"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tower Bridge is one of London's most famous landmarks, crossing the River Thames."
+    },
+    {
+      "id": 5,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Statue of Liberty on Liberty Island",
+      "question": "Which monument represents freedom and democracy?",
+      "answers": [
+        "Lincoln Memorial",
+        "Mount Rushmore",
+        "Statue of Liberty",
+        "Washington Monument"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Statue of Liberty was a gift from France to the United States as a symbol of freedom and democracy."
+    },
+    {
+      "id": 6,
+      "category": "city",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Golden Gate Bridge in San Francisco",
+      "question": "Which city is home to the Golden Gate Bridge?",
+      "answers": [
+        "Los Angeles",
+        "Seattle",
+        "San Francisco",
+        "Portland"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Golden Gate Bridge is an iconic suspension bridge connecting San Francisco to Marin County."
+    },
+    {
+      "id": 7,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Sydney Opera House with harbor view",
+      "question": "Which architectural marvel is famous for its shell-like design?",
+      "answers": [
+        "Sydney Opera House",
+        "Guggenheim Museum",
+        "Louvre Pyramid",
+        "Burj Khalifa"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Sydney Opera House is renowned for its distinctive shell-shaped design and hosts numerous performances."
+    },
+    {
+      "id": 8,
+      "category": "city",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Paris skyline with Eiffel Tower",
+      "question": "Which European capital is known as the 'City of Light'?",
+      "answers": [
+        "Rome",
+        "Paris",
+        "Madrid",
+        "Vienna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paris earned the nickname 'City of Light' due to its early adoption of street lighting and its role in the Age of Enlightenment."
+    },
+    {
+      "id": 9,
+      "category": "landmark",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Colosseum amphitheater in Rome",
+      "question": "Which ancient amphitheater hosted gladiatorial contests?",
+      "answers": [
+        "Pantheon",
+        "Colosseum",
+        "Acropolis",
+        "Forum Romanum"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Colosseum in Rome was the largest amphitheater ever built and hosted gladiatorial contests and public spectacles."
+    },
+    {
+      "id": 10,
+      "category": "city",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Tokyo skyline with Mount Fuji in background",
+      "question": "Which Asian megacity is known for its blend of traditional and modern architecture?",
+      "answers": [
+        "Seoul",
+        "Bangkok",
+        "Tokyo",
+        "Singapore"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tokyo seamlessly blends ancient temples with ultramodern skyscrapers, creating a unique urban landscape."
+    },
+    {
+      "id": 11,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Taj Mahal with reflecting pool",
+      "question": "Which marble mausoleum is considered a symbol of love?",
+      "answers": [
+        "Petra Treasury",
+        "Taj Mahal",
+        "Angkor Wat",
+        "Machu Picchu"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Taj Mahal was built by Emperor Shah Jahan as a tomb for his wife Mumtaz Mahal, symbolizing eternal love."
+    },
+    {
+      "id": 12,
+      "category": "city",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Dubai skyline with Burj Khalifa",
+      "question": "Which city is home to the world's tallest building?",
+      "answers": [
+        "Dubai",
+        "Shanghai",
+        "New York",
+        "Kuala Lumpur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dubai is home to the Burj Khalifa, currently the world's tallest building at 828 meters."
+    },
+    {
+      "id": 13,
+      "category": "meme",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Surprised cat with wide eyes",
+      "question": "What popular internet meme features this expression?",
+      "answers": [
+        "Grumpy Cat",
+        "Surprised Pikachu",
+        "Surprised Cat",
+        "Keyboard Cat"
+      ],
+      "correctIndex": 2,
+      "explanation": "The 'Surprised Cat' or 'Shocked Cat' meme became popular for expressing surprise or disbelief."
+    },
+    {
+      "id": 14,
+      "category": "landmark",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Great Wall of China winding through mountains",
+      "question": "Which ancient fortification stretches over 13,000 miles?",
+      "answers": [
+        "Hadrian's Wall",
+        "Berlin Wall",
+        "Great Wall of China",
+        "Western Wall"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Great Wall of China is a series of fortifications built to protect Chinese states from invasions."
+    },
+    {
+      "id": 15,
+      "category": "city",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Rio de Janeiro with Christ the Redeemer statue",
+      "question": "Which South American city is famous for its Carnival celebration?",
+      "answers": [
+        "Buenos Aires",
+        "São Paulo",
+        "Rio de Janeiro",
+        "Lima"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rio de Janeiro hosts one of the world's most famous Carnival celebrations with elaborate parades and costumes."
+    },
+    {
+      "id": 16,
+      "category": "landmark",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Pyramids of Giza with sphinx",
+      "question": "Which ancient wonder still stands in Egypt?",
+      "answers": [
+        "Lighthouse of Alexandria",
+        "Hanging Gardens",
+        "Pyramids of Giza",
+        "Colossus of Rhodes"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Pyramids of Giza are the only surviving wonder of the ancient world, built around 2580-2510 BC."
+    },
+    {
+      "id": 17,
+      "category": "meme",
+      "difficulty": "easy",
+      "imageUrl": "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Dog in burning room saying 'This is fine'",
+      "question": "Which meme represents staying calm in chaotic situations?",
+      "answers": [
+        "Distracted Boyfriend",
+        "This Is Fine Dog",
+        "Drake Pointing",
+        "Expanding Brain"
+      ],
+      "correctIndex": 1,
+      "explanation": "The 'This Is Fine' dog meme shows a cartoon dog sitting in a burning room, representing denial or forced calm."
+    },
+    {
+      "id": 18,
+      "category": "city",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Venice canals with gondolas",
+      "question": "Which Italian city is famous for its canals and gondolas?",
+      "answers": [
+        "Florence",
+        "Venice",
+        "Naples",
+        "Milan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Venice is built on 118 small islands separated by canals and linked by over 400 bridges."
+    },
+    {
+      "id": 19,
+      "category": "landmark",
+      "difficulty": "medium",
+      "imageUrl": "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Machu Picchu ancient ruins in mountains",
+      "question": "Which ancient Incan city sits high in the Andes Mountains?",
+      "answers": [
+        "Chichen Itza",
+        "Machu Picchu",
+        "Angkor Wat",
+        "Petra"
+      ],
+      "correctIndex": 1,
+      "explanation": "Machu Picchu is a 15th-century Incan citadel located in the Eastern Cordillera of southern Peru."
+    },
+    {
+      "id": 20,
+      "category": "meme",
+      "difficulty": "challenging",
+      "imageUrl": "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop&auto=format&q=80",
+      "imageAlt": "Galaxy brain expanding meme template",
+      "question": "Which meme format shows increasingly enlightened levels of thinking?",
+      "answers": [
+        "Brain Expansion",
+        "Ascending Intelligence",
+        "Expanding Brain",
+        "Galaxy Mind"
+      ],
+      "correctIndex": 2,
+      "explanation": "The 'Expanding Brain' meme uses progressive images of brains/heads to show increasingly complex or absurd ideas."
+    }
+  ]
+}
